@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ertuğrul Bahadır Yılmaz — Bilgisayar Mühendisi, Frontend Geliştirici ve Analist Özgeçmişi.">
+    <title>Hakkımda // Ertuğrul Bahadır Yılmaz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 4H14V7H7V10.5H13V13.5H7V17H14V20H4V4Z' fill='%23fff'/%3E%3Cpath d='M18 4H26C28.2 4 30 5.8 30 8C30 9.5 29.2 10.7 28 11.4C29.6 11.9 31 13.3 31 15C31 17.8 28.8 20 26 20H18V4ZM21 10.5H25C26.1 10.5 27 9.6 27 8.5C27 7.4 26.1 6.5 25 6.5H21V10.5ZM21 17.5H25.5C26.9 17.5 28 16.4 28 15C28 13.6 26.9 12.5 25.5 12.5H21V17.5Z' fill='%2300FFCC'/%3E%3Cpath d='M36 4H39L42.5 11L46 4H49L44 13.5V20H41V13.5L36 4Z' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .about-content p {
+                border-left: none;
+                border-top: 2px solid var(--accent);
+                padding-left: 0;
+                padding-top: 24px;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+        }
+
+        .about-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 32px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            border-left: 2px solid var(--accent);
+            padding-left: 24px;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            font-family: var(--font-mono);
+        }
+
+        .about-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .about-stat .num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .about-stat .label {
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* CV TIMELINE STYLES */
+        .cv-section {
+            border-top: 1px dashed var(--border);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background: var(--border-hover);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 48px;
+            margin-bottom: 48px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -4px;
+            top: 6px;
+            width: 9px;
+            height: 9px;
+            background: var(--bg-base);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            color: var(--accent-2);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .timeline-company {
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .tech-stack {
+            border-top: 1px dashed var(--border);
+            padding: 100px 0;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* PROFILE CARD STYLES */
+        .profile-card {
+            padding: 24px;
+            width: 100%;
+            border: 1px dashed var(--border-hover);
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            max-width: 320px;
+            margin: 0 auto;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--accent-2);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+        }
+
+        .profile-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            filter: grayscale(100%) contrast(1.1) brightness(0.9);
+            transition: filter 0.6s ease;
+        }
+
+        .profile-image-wrapper:hover .profile-img {
+            filter: grayscale(0%) contrast(1.05) brightness(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, var(--bg-base) 0%, transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+            animation: scan 4s ease-in-out infinite;
+            z-index: 3;
+            opacity: 0.6;
+        }
+
+        @keyframes scan {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        /* HOVER PROGRESS BAR STYLES */
+        .tech-badge {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            padding: 16px 20px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+            flex-grow: 1;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tech-badge .badge-text {
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+
+        .tech-badge .percentage {
+            position: relative;
+            z-index: 2;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 6px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            font-weight: 800;
+        }
+
+        .tech-badge:hover .badge-text {
+            color: var(--bg-base);
+        }
+
+        .tech-badge:hover .percentage {
+            opacity: 1;
+            transform: translateY(0);
+            color: var(--bg-base);
+        }
+
+        .tech-badge::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 100%;
+            width: 0;
+            background: var(--accent-2);
+            z-index: 1;
+            transition: width 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .tech-badge:hover::after {
+            width: var(--progress);
+        }
+
+        .tech-badge:hover {
+            border-color: var(--accent-2);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .cta-section {
+            border-top: 1px dashed var(--border);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tech-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <!-- EBY61 High-End Tech Logo -->
+                <svg viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="height: 40px; width: auto;">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent)" />
+                            <stop offset="100%" stop-color="var(--accent-2)" />
+                        </linearGradient>
+                    </defs>
+                    <g style="filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.4));">
+                        <!-- E -->
+                        <path d="M5 6 L22 6 L22 10 L9 10 L9 16 L20 16 L20 20 L9 20 L9 26 L22 26 L22 30 L5 30 Z"
+                            fill="url(#logoGrad)" />
+                        <!-- B -->
+                        <path
+                            d="M28 6 H42 C46 6 49 8 49 12 C49 14.5 47 16.5 45 17.5 C48 18.5 51 21.5 51 25 C51 30.5 47 31 42 31 H28 Z M33 11 V16 H42 C44 16 44 11 42 11 Z M33 20 V27 H43 C46 27 46 20 43 20 Z"
+                            fill="#fff" />
+                        <!-- Y -->
+                        <path d="M54 6 L58 6 L64 16 L70 6 L74 6 L66 20 L66 31 L62 31 L62 20 Z" fill="url(#logoGrad)" />
+
+                        <!-- 61 Hex Badge -->
+                        <path d="M85 10 L92 5 L112 5 L119 10 L119 26 L112 31 L92 31 L85 26 Z"
+                            fill="rgba(0, 255, 204, 0.15)" stroke="var(--accent)" stroke-width="2" />
+                        <text x="102" y="24" font-family="Syncopate" font-weight="700" font-size="16" fill="#fff"
+                            text-anchor="middle">61</text>
+                    </g>
+                </svg>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" data-text="&lt;HOME/&gt;">&lt;HOME/&gt;</a>
+                <a href="projects.html" data-text="&lt;PORTFOLIO/&gt;">&lt;PORTFOLIO/&gt;</a>
+                <a href="about.html" class="active" data-text="&lt;ABOUT/&gt;">&lt;ABOUT/&gt;</a>
+            </nav>
+
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PAGE HERO -->
+        <section class="page-hero" style="padding: 160px 0 60px; text-align: left;">
+            <div class="sys-status" style="margin-bottom: 32px; display: inline-flex;">
+                <span class="status-dot"></span>
+                <span class="status-text">DIR: /ABOUT/CV // ACTIVE</span>
+            </div>
+            <h1 class="hero-title" style="font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: 24px;">KİMLİK & <span
+                    style="color:var(--accent-2)">CV.</span></h1>
+            <p class="hero-desc">
+                Teknoloji dünyasında sağlam mühendislik prensipleriyle hareket eden, problem çözücü ve yenilikçi
+                yaklaşım. Detaylı profili inceleyin.
+            </p>
+        </section>
+
+        <!-- ABOUT (CV SUMMARY) -->
+        <section class="about-section">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>BİLGİSAYAR <br /><span style="color: var(--accent);">MÜHENDİSİ.</span></h2>
+                    <p>
+                        İki yıllık deneyime sahip bir Bilgisayar Mühendisi olarak yazılım test süreçleri, analiz ve
+                        frontend geliştirme alanlarında aktif olarak görev almaktayım. React, Next.js ve TypeScript gibi
+                        modern mimarilerle kullanıcı odaklı arayüzler geliştirirken; eşzamanlı olarak uygulanan manuel
+                        ve otomasyon testlerle sistem kalitesini ve sürdürülebilirliği en üst seviyeye çıkartmayı
+                        hedefliyorum.
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="num">02+</span>
+                            <span class="label">// YIL DENEYİM</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="num">100%</span>
+                            <span class="label">// ÇÖZÜM ODAKLI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <div class="profile-card">
+                        <div class="sys-status" style="border:none; padding:0; background: transparent;">
+                            <span
+                                style="color:var(--accent); font-family:var(--font-mono); margin-bottom:16px; display:block;">//
+                                İLETİŞİM PROTOKOLÜ</span>
+                            <div
+                                style="font-family: var(--font-mono); color: var(--text); font-size: 0.95rem; line-height: 2;">
+                                <span style="color:var(--text-muted)">MAIL:</span> e.bahadiryilmaz@hotmail.com<br />
+                                <span style="color:var(--text-muted)">TELEFON:</span> +90 553 813 00 61<br />
+                                <span style="color:var(--text-muted)">LOKASYON:</span> Ankara<br />
+                                <span style="color:var(--text-muted)">YABANCI DİL:</span> İngilizce (Orta)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CV TIMELINE -->
+        <section class="cv-section">
+            <div class="section-head">
+                <h2 class="section-title">DENEYİM_KAYITLARI</h2>
+                <div class="line-separator"></div>
+                <span class="section-code">[EXP-DATA]</span>
+            </div>
+
+            <div class="timeline">
+                <!-- EXPEREINCE 1 -->
+                <div class="timeline-item">
+                    <span class="timeline-date">09/2023 - Devam Ediyor</span>
+                    <h3 class="timeline-title">FRONTEND DEVELOPER & ANALİST</h3>
+                    <div class="timeline-company">BOTAŞ Projesi // 2C BİLGİ TEKNOLOJİLERİ</div>
+                    <p class="timeline-desc">
+                        Aktif olarak Frontend Developer rolünde BOTAŞ projesinde görev almaktayım. React ve TypeScript
+                        kullanarak performanslı ve modern arayüzler inşa ediyor, aynı zamanda Figma üzerinden
+                        gerçekleştirilen arayüz tasarımlarını (UI/UX) entegre ediyorum.
+                    </p>
+                </div>
+
+                <!-- EXPEREINCE 2 -->
+                <div class="timeline-item">
+                    <span class="timeline-date">2023 - 2024</span>
+                    <h3 class="timeline-title">ANALİST & FRONTEND DEVELOPER</h3>
+                    <div class="timeline-company">Pusula Projesi // 2C BİLGİ TEKNOLOJİLERİ</div>
+                    <p class="timeline-desc">
+                        Pusula Projesi kapsamında doğrudan müşteri ve paydaşlarla iletişime geçerek analiz süreçlerini
+                        yürüttüm. Tespit edilen iş kurallarını dijital ürünlere çevirerek front-end altyapısına
+                        implementasyonunu sağladım.
+                    </p>
+                </div>
+
+                <!-- EXPEREINCE 3 -->
+                <div class="timeline-item">
+                    <span class="timeline-date">2023</span>
+                    <h3 class="timeline-title">SOFTWARE TESTER</h3>
+                    <div class="timeline-company">Turkcell Dijital Dönüşüm Projesi // 2C BİLGİ TEKNOLOJİLERİ</div>
+                    <p class="timeline-desc">
+                        Yazılım kalitesini güvence altına almak için test senaryoları hazırladım. Mobil projelerde hem
+                        manuel hem de otomasyon testlerini kurgulayıp çalıştırdım. Turkcell Dijital Dönüşüm sürecindeki
+                        operasyonların manuel test mimarilerini doğrudan yönettim.
+                    </p>
+                </div>
+
+                <!-- EDUCATION -->
+                <div class="timeline-item">
+                    <span class="timeline-date">09/2016 - 06/2023</span>
+                    <h3 class="timeline-title">BİLGİSAYAR MÜHENDİSLİĞİ LİSANS</h3>
+                    <div class="timeline-company">GAZİ ÜNİVERSİTESİ</div>
+                    <p class="timeline-desc">
+                        Mühendislik temelleri, algoritma analizi ve modern yazılım mimarileri üzerine yetkinlik
+                        kazanıldı.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section class="tech-stack">
+            <div class="section-head">
+                <h2 class="section-title">TEKNOLOJİ_YIĞINI</h2>
+                <div class="line-separator"></div>
+                <span class="section-code">[SKILLS-02]</span>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-badge" style="--progress: 90%;">
+                    <span class="badge-text" style="--progress: 90%;">REACT</span>
+                    <span class="percentage">90%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 85%;">
+                    <span class="badge-text" style="--progress: 85%;">TYPESCRIPT</span>
+                    <span class="percentage">85%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 75%;">
+                    <span class="badge-text">NEXT.JS</span>
+                    <span class="percentage">75%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 85%;">
+                    <span class="badge-text">FRONTEND (HTML/CSS)</span>
+                    <span class="percentage">85%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 85%;">
+                    <span class="badge-text">UI/UX (FİGMA)</span>
+                    <span class="percentage">85%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 85%;">
+                    <span class="badge-text">SİSTEM ANALİZİ</span>
+                    <span class="percentage">85%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 90%;">
+                    <span class="badge-text">MANUEL TEST</span>
+                    <span class="percentage">90%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 80%;">
+                    <span class="badge-text">OTOMASYON TEST</span>
+                    <span class="percentage">80%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 70%;">
+                    <span class="badge-text">WEB SERVİSLERİ</span>
+                    <span class="percentage">70%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 60%;">
+                    <span class="badge-text">JAVA</span>
+                    <span class="percentage">60%</span>
+                </div>
+                <div class="tech-badge" style="--progress: 60%;">
+                    <span class="badge-text">SQL</span>
+                    <span class="percentage">60%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="cta-box">
+                <h2>KARİYER <span style="color:var(--accent);">HEDEFLERİ</span></h2>
+                <p>Web uygulamaları geliştirme konusunda kendimi daha da ilerletmek istiyor, farklı şehirlerdeki iş
+                    fırsatlarına açığım. Öğrenmeye hevesli ve çözüm odaklı yapımla takımınıza değer katmayı
+                    hedefliyorum.</p>
+                <a href="mailto:e.bahadiryilmaz@hotmail.com" class="btn" style="margin: 0 auto;">
+                    <span>İLETİŞİME GEÇ</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo-main">EBY<span class="sixty-one">61</span></div>
+                <div class="footer-logo-text">ERTUĞRUL BAHADIR YILMAZ</div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html">// ANA SAYFA</a>
+                <a href="projects.html">// PORTFÖY</a>
+                <a href="about.html">// HAKKIMDA</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Ertuğrul Bahadır Yılmaz. EBY.</span>
+            <span class="system-time" id="sys-time">SYS.TIME: 00:00:00</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
